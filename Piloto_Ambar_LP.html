@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estúdio Editorial & Dados | Edição de Listas, Publicações e Pós-Produção</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --text: #000000;
+      --muted: #334155;
+      --border: #cbd5e1;
+      --accent-bg: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 3rem 1.25rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      max-width: 720px;
+      margin: 0 auto 0.75rem;
+    }
+
+    header p {
+      max-width: 640px;
+      margin: 0 auto 1.5rem;
+      opacity: 0.95;
+      font-size: 1.05rem;
+    }
+
+    .cta-top {
+      display: inline-block;
+      background: #fff;
+      color: #000000;
+      font-weight: 700;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: #000000;
+    }
+
+    .grid-servicos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #000000;
+    }
+
+    .form-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+      color: #000000;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: #000000;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secundario {
+      background: #334155;
+      margin-left: 0.5rem;
+    }
+
+    .resultado-box {
+      display: none;
+      margin-top: 1.5rem;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .resultado-box pre {
+      white-space: pre-wrap;
+      background: #fff;
+      padding: 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin: 0.75rem 0 1rem;
+      font-size: 0.9rem;
+      color: #000000;
+    }
+
+    .acoes-lead {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-whatsapp {
+      background: #1d4ed8;
+      color: #fff;
+      text-decoration: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1e3a8a;
+    }
+
+    .log-piloto {
+      margin-top: 2rem;
+      border-top: 1px dashed var(--border);
+      padding-top: 1rem;
+    }
+
+    .log-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      border-radius: 6px;
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+      color: #000000;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #000000;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Edição de Cadastros, Listas, Publicações e Pós-Produção Digital</h1>
+    <p>Soluções ágeis e digitais para organizar bases de dados, estruturar catálogos e finalizar materiais editoriais e audiovisuais.</p>
+    <a href="#briefing" class="cta-top">Solicitar Orçamento / Briefing</a>
+  </header>
+
+  <main>
+    <section>
+      <h2>Serviços Especializados</h2>
+      <div class="grid-servicos">
+        <div class="card">
+          <h3>Edição de Cadastros, Listas e Produtos Gráficos</h3>
+          <p>Padronização, higienização, estruturação de diretórios, listas comerciais e catálogos digitais prontos para consulta ou publicação.</p>
+        </div>
+        <div class="card">
+          <h3>Edição de Livros e Publicações</h3>
+          <p>Diagramação, revisão estrutural e fechamento de arquivos digitais (e-books e PDFs otimizados) para autores independentes e empresas.</p>
+        </div>
+        <div class="card">
+          <h3>Pós-Produção de Vídeo</h3>
+          <p>Corte, montagem, legendagem e finalização de vídeos institucionais, aulas e conteúdos digitais sob demanda.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="briefing">
+      <h2>Briefing Rápido de Demanda</h2>
+      <div class="form-container">
+        <form id="formBriefing">
+          <div class="row">
+            <div class="form-group">
+              <label for="nome">Nome ou Empresa *</label>
+              <input type="text" id="nome" required placeholder="Ex.: Maria Silva / Editora Alfa">
+            </div>
+            <div class="form-group">
+              <label for="contato">WhatsApp ou E-mail de retorno *</label>
+              <input type="text" id="contato" required placeholder="Ex.: (11) 99999-0000">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="servico">Serviço desejado *</label>
+              <select id="servico" required>
+                <option value="">Selecione uma opção...</option>
+                <option value="Edição de Cadastros, Listas e Catálogos">Edição de Cadastros, Listas e Catálogos</option>
+                <option value="Edição de Livros e Publicações Digitais">Edição de Livros e Publicações Digitais</option>
+                <option value="Pós-Produção de Vídeo">Pós-Produção de Vídeo</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="formato">Formato de entrega preferencial</label>
+              <select id="formato">
+                <option value="100% Digital (PDF otimizado / Planilha / Arquivo web)">100% Digital</option>
+                <option value="Arquivo matriz para gráfica sob demanda">Arquivo matriz para impressão</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="volume">Volume estimado do material</label>
+              <input type="text" id="volume" placeholder="Ex.: Lista com 500 registros / Livro de 120 páginas / Vídeo de 10 min">
+            </div>
+            <div class="form-group">
+              <label for="prazo">Prazo desejado</label>
+              <input type="date" id="prazo">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="descricao">Detalhes do projeto *</label>
+            <textarea id="descricao" rows="4" required placeholder="Descreva o estado atual dos arquivos e o resultado esperado..."></textarea>
+          </div>
+
+          <button type="submit">Gerar Briefing Automático</button>
+        </form>
+
+        <div id="resultadoBox" class="resultado-box">
+          <strong>Briefing estruturado com sucesso!</strong>
+          <p style="font-size: 0.9rem; color: var(--muted);">Revise o resumo gerado automaticamente abaixo e escolha o canal de envio:</p>
+          <pre id="resumoTexto"></pre>
+          <div class="acoes-lead">
+            <a id="linkWhatsapp" href="#" target="_blank" rel="noopener" class="btn-whatsapp">Enviar via WhatsApp</a>
+            <button type="button" id="btnCopiar" class="btn-secundario">Copiar Resumo</button>
+          </div>
+        </div>
+
+        <div class="log-piloto">
+          <strong>Registro de Testes do Piloto (Evidência Local):</strong>
+          <p style="font-size: 0.85rem; color: var(--muted);">Os envios simulados neste navegador ficam salvos abaixo para validação do fluxo de captura.</p>
+          <div id="listaLogs"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Projeto de Extensão em Análise e Desenvolvimento de Sistemas • Piloto Funcional (MVP)
+  </footer>
+
+  <script>
+    const TELEFONE_MEI = "5511983556138";
+
+    const form = document.getElementById("formBriefing");
+    const resultadoBox = document.getElementById("resultadoBox");
+    const resumoTexto = document.getElementById("resumoTexto");
+    const linkWhatsapp = document.getElementById("linkWhatsapp");
+    const btnCopiar = document.getElementById("btnCopiar");
+    const listaLogs = document.getElementById("listaLogs");
+
+    function renderizarLogs() {
+      const logs = JSON.parse(localStorage.getItem("piloto_leads_mei") || "[]");
+      if (logs.length === 0) {
+        listaLogs.innerHTML = '<div class="log-item">Nenhum teste registrado ainda. Preencha o formulário acima para testar.</div>';
+        return;
+      }
+      listaLogs.innerHTML = logs.map((item, idx) => `
+        <div class="log-item">
+          <strong>Teste #${logs.length - idx}</strong> (${item.dataHora}) — <strong>${item.nome}</strong> | ${item.servico} | Entrega: ${item.formato}
+        </div>
+      `).join("");
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value.trim();
+      const contato = document.getElementById("contato").value.trim();
+      const servico = document.getElementById("servico").value;
+      const formato = document.getElementById("formato").value;
+      const volume = document.getElementById("volume").value.trim() || "Não informado";
+      const prazo = document.getElementById("prazo").value || "A combinar";
+      const descricao = document.getElementById("descricao").value.trim();
+
+      const resumo = [
+        "*NOVO BRIEFING DE SERVIÇO - MEI*",
+        `• Cliente/Empresa: ${nome}`,
+        `• Retorno: ${contato}`,
+        `• Serviço: ${servico}`,
+        `• Formato: ${formato}`,
+        `• Volume estimado: ${volume}`,
+        `• Prazo desejado: ${prazo}`,
+        `• Detalhes: ${descricao}`
+      ].join("\n");
+
+      resumoTexto.textContent = resumo;
+      linkWhatsapp.href = `https://wa.me/${TELEFONE_MEI}?text=${encodeURIComponent(resumo)}`;
+      resultadoBox.style.display = "block";
+
+      // Salva registro local para evidência de testes do piloto
+      const logs = JSON.parse(localStorage.getItem("piloto_leads_mei") || "[]");
+      logs.unshift({
+        dataHora: new Date().toLocaleString("pt-BR"),
+        nome,
+        servico,
+        formato
+      });
+      localStorage.setItem("piloto_leads_mei", JSON.stringify(logs));
+      renderizarLogs();
+    });
+
+    btnCopiar.addEventListener("click", function () {
+      navigator.clipboard.writeText(resumoTexto.textContent).then(() => {
+        btnCopiar.textContent = "Resumo Copiado!";
+        setTimeout(() => { btnCopiar.textContent = "Copiar Resumo"; }, 2000);
+      });
+    });
+
+    renderizarLogs();
+  </script>
+</body>
+</html>
